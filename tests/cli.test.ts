@@ -19,7 +19,7 @@ beforeAll(() => {
 
 describe('mallu command', () => {
   test('runs a file', () => {
-    const r = mallu(['examples/04-fizzbuzz.mallu']);
+    const r = mallu(['examples/04-fizzbuzz.ms']);
     expect(r.code).toBe(0);
     expect(r.out.split('\n').slice(0, 5)).toEqual(['1', '2', 'Kidu', '4', 'Polichu']);
   });
@@ -31,12 +31,12 @@ describe('mallu command', () => {
 
   test('errors go to stderr with the line and a caret, and exit 1', () => {
     const dir = mkdtempSync(join(tmpdir(), 'mallu-'));
-    const file = join(dir, 'bad.mallu');
+    const file = join(dir, 'bad.ms');
     writeFileSync(file, 'vekku amount = 5\nparayu(amout)\n');
     const r = mallu([file]);
     expect(r.code).toBe(1);
     expect(r.out).toBe('');
-    expect(r.err).toContain('Odumbol pishaku — bad.mallu:2:8');
+    expect(r.err).toContain('Odumbol pishaku — bad.ms:2:8');
     expect(r.err).toContain(' 2 | parayu(amout)');
     expect(r.err).toContain('|        ^');
     expect(r.err).toContain('amount');
@@ -57,19 +57,19 @@ describe('mallu command', () => {
   });
 
   test('js shows the JavaScript version', () => {
-    const r = mallu(['js', 'examples/01-hello.mallu']);
+    const r = mallu(['js', 'examples/01-hello.ms']);
     expect(r.code).toBe(0);
     expect(r.out).toContain('console.log("Namaskaram, Lokam! 🙏");');
   });
 
   test('missing file and unknown option', () => {
-    expect(mallu(['nope.mallu']).err).toContain('"nope.mallu" enna file kandilla');
+    expect(mallu(['nope.ms']).err).toContain('"nope.ms" enna file kandilla');
     expect(mallu(['--nope']).code).toBe(1);
   });
 
   test('--version and --help', () => {
     expect(mallu(['--version']).out.trim()).toMatch(/^\d+\.\d+\.\d+$/);
-    expect(mallu(['--help']).out).toContain('mallu <file.mallu>');
+    expect(mallu(['--help']).out).toContain('mallu <file.ms>');
   });
 
   test('REPL keeps variables, shows values, and handles multi-line blocks', () => {

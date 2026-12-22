@@ -1,4 +1,4 @@
-// The `mallu` command: run .mallu files, open a REPL, or show the JavaScript version.
+// The `mallu` command: run .ms files, open a REPL, or show the JavaScript version.
 import { readFileSync } from 'node:fs';
 import { basename } from 'node:path';
 import { createInterface, type Interface } from 'node:readline';
@@ -151,18 +151,18 @@ const HELP = `${gold(bold('🥥 MalluScript'))} ${dim('v' + VERSION)} — code e
 
 ${bold('Upayogam (usage):')}
   mallu                     REPL thurakkum (type cheythu odikkam)
-  mallu <file.mallu>        file odikkum
-  mallu js <file.mallu>     JavaScript version kaanikkum
+  mallu <file.ms>           file odikkum
+  mallu js <file.ms>        JavaScript version kaanikkum
   mallu -e "<code>"         oru line code odikkum
   mallu --version           version
   mallu --help              ee sahayam
 
 ${bold('Udaharanam (example):')}
-  ${dim('// hello.mallu')}
+  ${dim('// hello.ms')}
   vekku peru = "Unni"
   parayu(\`Namaskaram, \${peru}!\`)
 
-  $ mallu hello.mallu
+  $ mallu hello.ms
   Namaskaram, Unni!`;
 
 function readSource(file: string): string {
@@ -309,7 +309,7 @@ async function main(argv: string[]): Promise<number> {
   }
   if (first === 'js' || first === '--js') {
     if (!second) {
-      process.stderr.write(`${red('Ayyo!')} Etha file? Udaharanam: mallu js hello.mallu\n`);
+      process.stderr.write(`${red('Ayyo!')} Etha file? Udaharanam: mallu js hello.ms\n`);
       return 1;
     }
     return showJS(second);

@@ -29,10 +29,12 @@ npm install -g malluscript
 
 ## Use
 
+MalluScript files end in `.ms`.
+
 ```sh
-mallu hello.mallu        # run a file
+mallu hello.ms           # run a file
 mallu                    # open the REPL
-mallu js hello.mallu     # show the JavaScript version
+mallu js hello.ms        # show the JavaScript version
 mallu -e 'parayu("hai")' # run code without a file
 mallu --help
 ```
@@ -81,7 +83,7 @@ compile('vekku x = 5').js; // "let x = 5;"
 npm install
 npm test           # all tests
 npm run build      # library, mallu command and types into dist/
-node dist/mallu.js examples/04-fizzbuzz.mallu
+node dist/mallu.js examples/04-fizzbuzz.ms
 npm link           # use your local build as the global `mallu`
 ```
 

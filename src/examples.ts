@@ -1,7 +1,7 @@
 // The example programs in examples/, bundled in so the library can hand them out
 // (the web playground lists them in its examples menu).
 
-const files = import.meta.glob('../examples/*.mallu', { query: '?raw', import: 'default', eager: true }) as Record<
+const files = import.meta.glob('../examples/*.ms', { query: '?raw', import: 'default', eager: true }) as Record<
   string,
   string
 >;
@@ -19,7 +19,7 @@ const TITLES: Record<string, string> = {
 };
 
 export interface Example {
-  /** File name without .mallu, like "04-fizzbuzz". */
+  /** File name without .ms, like "04-fizzbuzz". */
   id: string;
   title: string;
   code: string;
@@ -27,7 +27,7 @@ export interface Example {
 
 export const EXAMPLES: Example[] = Object.entries(files)
   .map(([path, code]) => {
-    const id = path.split('/').pop()!.replace('.mallu', '');
+    const id = path.split('/').pop()!.replace('.ms', '');
     return { id, title: TITLES[id] ?? id, code };
   })
   .sort((a, b) => a.id.localeCompare(b.id));
