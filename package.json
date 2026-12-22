@@ -1,6 +1,6 @@
 {
   "name": "malluscript",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A fun JavaScript-like programming language with Malayalam (Manglish) keywords. parayu(\"Namaskaram!\")",
   "keywords": [
     "malayalam",
