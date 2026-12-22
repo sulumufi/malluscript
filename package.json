@@ -1,0 +1,48 @@
+{
+  "name": "malluscript",
+  "version": "0.1.0",
+  "description": "A fun JavaScript-like programming language with Malayalam (Manglish) keywords. parayu(\"Namaskaram!\")",
+  "keywords": [
+    "malayalam",
+    "manglish",
+    "programming-language",
+    "interpreter",
+    "kerala",
+    "education",
+    "repl"
+  ],
+  "type": "module",
+  "bin": {
+    "mallu": "dist/mallu.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "examples",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "vite build && vite build --config vite.cli.config.ts && tsc -p tsconfig.build.json && node scripts/chmod-bin.js",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm run build && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}
