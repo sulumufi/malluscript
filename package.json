@@ -11,6 +11,16 @@
     "education",
     "repl"
   ],
+  "license": "MIT",
+  "author": "sulumufi",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sulumufi/malluscript.git"
+  },
+  "homepage": "https://github.com/sulumufi/malluscript#readme",
+  "bugs": {
+    "url": "https://github.com/sulumufi/malluscript/issues"
+  },
   "type": "module",
   "bin": {
     "mallu": "dist/mallu.js"
